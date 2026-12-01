@@ -6,150 +6,114 @@
 -- Tema   : Akademik (akad_089)
 -- ============================================================
 
-USE akad_089;
+-- Pilih database target dan jalankan DDL Akademik sebelum data ini.
 
--- Matikan sementara periksa foreign key agar truncating/penghapusan aman
 SET FOREIGN_KEY_CHECKS = 0;
 
 TRUNCATE TABLE detail_krs;
+TRUNCATE TABLE penilaian;
 TRUNCATE TABLE krs;
-TRUNCATE TABLE kelas;
+TRUNCATE TABLE kelas_perkuliahan;
 TRUNCATE TABLE mata_kuliah;
 TRUNCATE TABLE mahasiswa;
 TRUNCATE TABLE dosen;
-TRUNCATE TABLE semester;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- ------------------------------------------------------------
--- 1. TABEL MASTER: dosen (5 baris)
+-- 1. DATA DOSEN (5 BARIS)
 -- ------------------------------------------------------------
-INSERT INTO dosen (id_dosen, nidn_dosen, nama_dosen, email_dosen, status_dosen) VALUES
-(1, '0215088001', 'Dedi Irawan, S.Kom., M.T.I.', 'dedi.irawan@ummetro.ac.id', 'aktif'),
-(2, '0210048502', 'Ahmad Ridwan, M.Kom.', 'ahmad.ridwan@ummetro.ac.id', 'aktif'),
-(3, '0222117803', 'Siti Nurjanah, M.T.', 'siti.nurjanah@ummetro.ac.id', 'aktif'),
-(4, '0205018204', 'Budi Santoso, M.Cs.', 'budi.santoso@ummetro.ac.id', 'aktif'),
-(5, '0219098705', 'Eka Rahmawati, M.T.I.', 'eka.rahmawati@ummetro.ac.id', 'aktif');
-
--- ------------------------------------------------------------
--- 2. TABEL MASTER: semester (5 baris)
--- ------------------------------------------------------------
-INSERT INTO semester (id_semester, kode_semester, nama_semester, status_semester) VALUES
-(1, '20241', 'Ganjil 2024/2025', 'lulus'),
-(2, '20242', 'Genap 2024/2025', 'lulus'),
-(3, '20251', 'Ganjil 2025/2026', 'lulus'),
-(4, '20252', 'Genap 2025/2026', 'lulus'),
-(5, '20261', 'Ganjil 2026/2027', 'aktif');
+INSERT INTO dosen
+    (id_dosen, kode_dosen, nama_dosen, email_dosen, prodi_dosen)
+VALUES
+    (1, 'D01', 'Dedi Irawan, S.Kom., M.T.I.', 'dedi@ummetro.ac.id', 'Ilmu Komputer'),
+    (2, 'D02', 'Ahmad Syafii, M.T.', 'syafii@ummetro.ac.id', 'Sistem Informasi'),
+    (3, 'D03', 'Nadia Putri, M.Kom.', 'nadia@ummetro.ac.id', 'Teknik Informatika'),
+    (4, 'D04', 'Budi Santoso, M.Cs.', 'budi.santoso@ummetro.ac.id', 'Sistem Informasi'),
+    (5, 'D05', 'Eka Rahmawati, M.T.I.', 'eka.rahmawati@ummetro.ac.id', 'Teknik Informatika');
 
 -- ------------------------------------------------------------
--- 3. TABEL MASTER: mahasiswa (10 baris)
+-- 2. DATA MAHASISWA (6 BARIS)
 -- ------------------------------------------------------------
-INSERT INTO mahasiswa (id_mahasiswa, nim_mahasiswa, nama_mahasiswa, prodi_mahasiswa, angkatan_mahasiswa, status_mahasiswa) VALUES
-(1, '25430089', 'Ria Rahmadani', 'Ilmu Komputer', '2025', 'aktif'),
-(2, '25430001', 'Aditya Pratama', 'Ilmu Komputer', '2025', 'aktif'),
-(3, '25430002', 'Bella Safitri', 'Ilmu Komputer', '2025', 'aktif'),
-(4, '25430003', 'Citra Dewi', 'Ilmu Komputer', '2025', 'aktif'),
-(5, '25430004', 'Deni Setiawan', 'Ilmu Komputer', '2025', 'aktif'),
-(6, '24430010', 'Eko Prasetyo', 'Ilmu Komputer', '2024', 'aktif'),
-(7, '24430011', 'Fani Rahma', 'Ilmu Komputer', '2024', 'aktif'),
-(8, '24430012', 'Gilang Ramadhan', 'Ilmu Komputer', '2024', 'aktif'),
-(9, '23430020', 'Hani Wijaya', 'Ilmu Komputer', '2023', 'aktif'),
-(10, '23430021', 'Indah Permata', 'Ilmu Komputer', '2023', 'aktif');
-
--- ------------------------------------------------------------
--- 4. TABEL MASTER: mata_kuliah (9 baris)
--- ------------------------------------------------------------
-INSERT INTO mata_kuliah (id_mata_kuliah, kode_mata_kuliah, nama_mata_kuliah, sks_mata_kuliah, semester_mata_kuliah) VALUES
-(1, 'INF301', 'Basis Data', 3, 3),
-(2, 'INF302', 'Pemrograman Berorientasi Objek', 3, 3),
-(3, 'INF303', 'Struktur Data & Algoritma', 3, 3),
-(4, 'INF304', 'Jaringan Komputer', 3, 3),
-(5, 'INF305', 'Sistem Operasi', 3, 3),
-(6, 'INF501', 'Kecerdasan Buatan', 3, 5),
-(7, 'INF502', 'Analisis & Perancangan Sistem', 3, 5),
-(8, 'INF101', 'Algoritma Pemrograman', 4, 1),
-(9, 'INF102', 'Matematika Diskrit', 3, 1);
+INSERT INTO mahasiswa
+    (id_mahasiswa, nim_mahasiswa, nama_mahasiswa, prodi_mahasiswa,
+     angkatan_mahasiswa, no_hp_mahasiswa, status_aktif_mahasiswa)
+VALUES
+    (1, '25430089', 'Ria Rahmadani', 'Ilmu Komputer', 2025, '081234567889', 'Aktif'),
+    (2, '25430001', 'Budi Santoso', 'Ilmu Komputer', 2025, '081234567890', 'Aktif'),
+    (3, '25430002', 'Siti Aminah', 'Ilmu Komputer', 2025, '081234567891', 'Aktif'),
+    (4, '25430003', 'Eko Prasetyo', 'Sistem Informasi', 2025, '081234567892', 'Aktif'),
+    (5, '25430004', 'Dewi Lestari', 'Teknik Informatika', 2024, '081234567893', 'Cuti'),
+    (6, '25430005', 'Rian Hidayat', 'Ilmu Komputer', 2025, '081234567894', 'Aktif');
 
 -- ------------------------------------------------------------
--- 5. TABEL MASTER: kelas (9 baris)
+-- 3. DATA MATA KULIAH (9 BARIS)
 -- ------------------------------------------------------------
-INSERT INTO kelas (id_kelas, id_mata_kuliah, id_dosen, id_semester, nama_kelas, kuota_kelas) VALUES
-(1, 1, 1, 5, 'KLS-BD-D', 40),
-(2, 2, 2, 5, 'KLS-PBO-D', 40),
-(3, 3, 3, 5, 'KLS-SDA-D', 40),
-(4, 4, 4, 5, 'KLS-JARKOM-D', 40),
-(5, 5, 5, 5, 'KLS-SO-D', 40),
-(6, 6, 2, 5, 'KLS-AI-D', 40),
-(7, 7, 3, 5, 'KLS-APS-D', 40),
-(8, 8, 4, 1, 'KLS-ALPRO-A', 40),
-(9, 9, 5, 1, 'KLS-MATDIS-A', 40);
-
--- ------------------------------------------------------------
--- 6. TABEL TRANSAKSI KEPALA: krs (10 baris, 3 tanggal berbeda)
--- ------------------------------------------------------------
-INSERT INTO krs (id_krs, id_mahasiswa, id_semester, tgl_krs, status_krs) VALUES
-(1, 1, 5, '2026-08-15 08:30:00', 'disetujui'),
-(2, 2, 5, '2026-08-15 09:15:00', 'disetujui'),
-(3, 3, 5, '2026-08-15 10:00:00', 'disetujui'),
-(4, 4, 5, '2026-08-16 11:20:00', 'disetujui'),
-(5, 5, 5, '2026-08-16 13:45:00', 'disetujui'),
-(6, 6, 5, '2026-08-16 14:10:00', 'disetujui'),
-(7, 7, 5, '2026-08-17 09:00:00', 'disetujui'),
-(8, 8, 5, '2026-08-17 10:30:00', 'disetujui'),
-(9, 9, 5, '2026-08-17 11:15:00', 'disetujui'),
-(10, 10, 5, '2026-08-17 15:00:00', 'disetujui');
+INSERT INTO mata_kuliah
+    (id_mk, kode_mk, nama_mk, sks, semester_kurikulum)
+VALUES
+    (1, 'INF301', 'Basis Data', 3, 3),
+    (2, 'INF302', 'Kecerdasan Buatan', 3, 3),
+    (3, 'INF303', 'Statistika dan Probabilitas', 2, 3),
+    (4, 'INF304', 'Organisasi Komputer', 3, 3),
+    (5, 'INF305', 'Sistem Operasi', 4, 5),
+    (6, 'INF501', 'Kecerdasan Buatan Lanjut', 4, 5),
+    (7, 'INF502', 'Analisis Sistem', 2, 5),
+    (8, 'INF101', 'Algoritma Pemrograman', 4, 1),
+    (9, 'INF102', 'Matematika Diskrit', 3, 1);
 
 -- ------------------------------------------------------------
--- 7. TABEL TRANSAKSI DETAIL: detail_krs
--- Total 90 baris detail (10 mahasiswa x 9 mata kuliah = 90)
+-- 4. DATA KELAS PERKULIAHAN (10 BARIS)
+-- Dua kelas berkapasitas lebih dari 30, sesuai hasil KI-06 P07.
 -- ------------------------------------------------------------
-INSERT INTO detail_krs (id_krs, id_kelas, tgl_ambil_detail_krs) VALUES
--- KRS 1 (Ria Rahmadani)
-(1, 1, '2026-08-15 08:31:00'), (1, 2, '2026-08-15 08:32:00'), (1, 3, '2026-08-15 08:33:00'),
-(1, 4, '2026-08-15 08:34:00'), (1, 5, '2026-08-15 08:35:00'), (1, 6, '2026-08-15 08:36:00'),
-(1, 7, '2026-08-15 08:37:00'), (1, 8, '2026-08-15 08:38:00'), (1, 9, '2026-08-15 08:39:00'),
+INSERT INTO kelas_perkuliahan
+    (id_kelas, kode_kelas, kode_mk, kode_dosen, ruangan, kapasitas)
+VALUES
+    (1, 'KLS-INF301-A', 1, 1, 'Lab Komputer 1', 30),
+    (2, 'KLS-INF302-A', 2, 3, 'Ruang 201', 35),
+    (3, 'KLS-INF303-A', 3, 2, 'Ruang 202', 40),
+    (4, 'KLS-INF304-A', 4, 1, 'Ruang 203', 30),
+    (5, 'KLS-INF305-A', 5, 4, 'Ruang 204', 30),
+    (6, 'KLS-INF501-A', 6, 5, 'Ruang 205', 25),
+    (7, 'KLS-INF502-A', 7, 2, 'Ruang 206', 30),
+    (8, 'KLS-INF101-A', 8, 3, 'Ruang 207', 30),
+    (9, 'KLS-INF102-A', 9, 4, 'Ruang 208', 30),
+    (10, 'KLS-INF301-B', 1, 5, 'Lab Komputer 2', 25);
 
--- KRS 2 (Aditya Pratama)
-(2, 1, '2026-08-15 09:16:00'), (2, 2, '2026-08-15 09:17:00'), (2, 3, '2026-08-15 09:18:00'),
-(2, 4, '2026-08-15 09:19:00'), (2, 5, '2026-08-15 09:20:00'), (2, 6, '2026-08-15 09:21:00'),
-(2, 7, '2026-08-15 09:22:00'), (2, 8, '2026-08-15 09:23:00'), (2, 9, '2026-08-15 09:24:00'),
+-- ------------------------------------------------------------
+-- 5. DATA KRS (P + 1 = 10 BARIS)
+-- Tanggal sengaja berada di luar rentang KI-03 pada P07.
+-- ------------------------------------------------------------
+INSERT INTO krs
+    (id_krs, no_krs, nim, semester_aktif, tanggal_pengajuan, status_persetujuan)
+VALUES
+    (1, 'KRS-20261-001', '25430089', '20261', '2026-09-01 08:30:00', 'Disetujui'),
+    (2, 'KRS-20261-002', '25430001', '20261', '2026-09-01 09:15:00', 'Disetujui'),
+    (3, 'KRS-20261-003', '25430002', '20261', '2026-09-02 10:00:00', 'Pending'),
+    (4, 'KRS-20261-004', '25430003', '20261', '2026-09-02 11:20:00', 'Disetujui'),
+    (5, 'KRS-20261-005', '25430004', '20261', '2026-09-03 08:45:00', 'Disetujui'),
+    (6, 'KRS-20261-006', '25430005', '20261', '2026-09-03 09:10:00', 'Disetujui'),
+    (7, 'KRS-20252-001', '25430089', '20252', '2026-02-01 08:30:00', 'Disetujui'),
+    (8, 'KRS-20252-002', '25430001', '20252', '2026-02-01 09:15:00', 'Disetujui'),
+    (9, 'KRS-20252-003', '25430002', '20252', '2026-02-02 10:00:00', 'Disetujui'),
+    (10, 'KRS-20252-004', '25430003', '20252', '2026-02-02 11:20:00', 'Disetujui');
 
--- KRS 3 (Bella Safitri)
-(3, 1, '2026-08-15 10:01:00'), (3, 2, '2026-08-15 10:02:00'), (3, 3, '2026-08-15 10:03:00'),
-(3, 4, '2026-08-15 10:04:00'), (3, 5, '2026-08-15 10:05:00'), (3, 6, '2026-08-15 10:06:00'),
-(3, 7, '2026-08-15 10:07:00'), (3, 8, '2026-08-15 10:08:00'), (3, 9, '2026-08-15 10:09:00'),
+-- ------------------------------------------------------------
+-- 6. DATA DETAIL KRS (90 BARIS = 10 KRS x 9 KELAS)
+-- KI-09 tetap menampilkan dua baris untuk kelas dengan ID 1.
+-- ------------------------------------------------------------
+INSERT INTO detail_krs (id_krs, id_kelas)
+SELECT k.id_krs, c.id_kelas
+FROM krs AS k
+CROSS JOIN kelas_perkuliahan AS c
+WHERE (k.id_krs IN (1, 2) AND c.id_kelas BETWEEN 1 AND 9)
+   OR (k.id_krs BETWEEN 3 AND 10 AND c.id_kelas BETWEEN 2 AND 10);
 
--- KRS 4 (Citra Dewi)
-(4, 1, '2026-08-16 11:21:00'), (4, 2, '2026-08-16 11:22:00'), (4, 3, '2026-08-16 11:23:00'),
-(4, 4, '2026-08-16 11:24:00'), (4, 5, '2026-08-16 11:25:00'), (4, 6, '2026-08-16 11:26:00'),
-(4, 7, '2026-08-16 11:27:00'), (4, 8, '2026-08-16 11:28:00'), (4, 9, '2026-08-16 11:29:00'),
-
--- KRS 5 (Deni Setiawan)
-(5, 1, '2026-08-16 13:46:00'), (5, 2, '2026-08-16 13:47:00'), (5, 3, '2026-08-16 13:48:00'),
-(5, 4, '2026-08-16 13:49:00'), (5, 5, '2026-08-16 13:50:00'), (5, 6, '2026-08-16 13:51:00'),
-(5, 7, '2026-08-16 13:52:00'), (5, 8, '2026-08-16 13:53:00'), (5, 9, '2026-08-16 13:54:00'),
-
--- KRS 6 (Eko Prasetyo)
-(6, 1, '2026-08-16 14:11:00'), (6, 2, '2026-08-16 14:12:00'), (6, 3, '2026-08-16 14:13:00'),
-(6, 4, '2026-08-16 14:14:00'), (6, 5, '2026-08-16 14:15:00'), (6, 6, '2026-08-16 14:16:00'),
-(6, 7, '2026-08-16 14:17:00'), (6, 8, '2026-08-16 14:18:00'), (6, 9, '2026-08-16 14:19:00'),
-
--- KRS 7 (Fani Rahma)
-(7, 1, '2026-08-17 09:01:00'), (7, 2, '2026-08-17 09:02:00'), (7, 3, '2026-08-17 09:03:00'),
-(7, 4, '2026-08-17 09:04:00'), (7, 5, '2026-08-17 09:05:00'), (7, 6, '2026-08-17 09:06:00'),
-(7, 7, '2026-08-17 09:07:00'), (7, 8, '2026-08-17 09:08:00'), (7, 9, '2026-08-17 09:09:00'),
-
--- KRS 8 (Gilang Ramadhan)
-(8, 1, '2026-08-17 10:31:00'), (8, 2, '2026-08-17 10:32:00'), (8, 3, '2026-08-17 10:33:00'),
-(8, 4, '2026-08-17 10:34:00'), (8, 5, '2026-08-17 10:35:00'), (8, 6, '2026-08-17 10:36:00'),
-(8, 7, '2026-08-17 10:37:00'), (8, 8, '2026-08-17 10:38:00'), (8, 9, '2026-08-17 10:39:00'),
-
--- KRS 9 (Hani Wijaya)
-(9, 1, '2026-08-17 11:16:00'), (9, 2, '2026-08-17 11:17:00'), (9, 3, '2026-08-17 11:18:00'),
-(9, 4, '2026-08-17 11:19:00'), (9, 5, '2026-08-17 11:20:00'), (9, 6, '2026-08-17 11:21:00'),
-(9, 7, '2026-08-17 11:22:00'), (9, 8, '2026-08-17 11:23:00'), (9, 9, '2026-08-17 11:24:00'),
-
--- KRS 10 (Indah Permata)
-(10, 1, '2026-08-17 15:01:00'), (10, 2, '2026-08-17 15:02:00'), (10, 3, '2026-08-17 15:03:00'),
-(10, 4, '2026-08-17 15:04:00'), (10, 5, '2026-08-17 15:05:00'), (10, 6, '2026-08-17 15:06:00'),
-(10, 7, '2026-08-17 15:07:00'), (10, 8, '2026-08-17 15:08:00'), (10, 9, '2026-08-17 15:09:00');
+-- ------------------------------------------------------------
+-- 7. DATA PENILAIAN (2 BARIS; 1 GRADE A UNTUK KI-07)
+-- ------------------------------------------------------------
+INSERT INTO penilaian
+    (nim, id_kelas, nilai_tugas, nilai_uts, nilai_uas, nilai_akhir, grade)
+VALUES
+    ('25430089', 1, 85.00, 80.00, 90.00, 85.50, 'A'),
+    ('25430001', 2, 75.00, 70.00, 80.00, 75.00, 'B');

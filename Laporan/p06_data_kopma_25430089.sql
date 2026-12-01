@@ -4,7 +4,7 @@
 -- NIM      : 25430089 (Ria Rahmadani)
 -- ==========================================================
 
-USE kopma_089;
+-- Pilih database target dan jalankan DDL Kopma sebelum data ini.
 
 -- 1. Pengisian Data Master (Petugas, Barang, Anggota, Pemasok)
 INSERT INTO petugas (kode_petugas, nama_petugas, peran_petugas) VALUES

@@ -6,7 +6,7 @@
 -- Tema   : Akademik (akad_089)
 -- ============================================================
 
-USE akad_089;
+-- Pilih database target (misalnya USE akad_089_uji;) sebelum menjalankan kueri.
 
 -- ------------------------------------------------------------
 -- KI-01: Daftar unik prodi mahasiswa

@@ -1,5 +1,4 @@
-CREATE DATABASE IF NOT EXISTS kopma_089;
-USE kopma_089;
+-- Pilih database target sebelum menjalankan DDL ini.
 
 -- 1. Tabel PEMASOK
 CREATE TABLE pemasok (
